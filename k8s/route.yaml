@@ -1,0 +1,11 @@
+apiVersion: route.openshift.io/v1                                         
+kind: Route                                                               
+metadata:                                                                 
+  name: daniel-nginx-demo                                                        
+  labels:                                                                 
+    app: daniel-nginx-demo                                                       
+spec:                                                                     
+  to:                                                                     
+    kind: Service                                                         
+    name: daniel-nginx-demo                                                      
+    weight: 100
