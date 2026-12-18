@@ -35,10 +35,10 @@ spec:
             mountPath: /usr/share/nginx/html                                           
           resources:                                                        
             requests:                                                       
-              memory: "8Mi"                                                
+              memory: "2Mi"                                                
               cpu: "100m"                                                   
             limits:
-              memory: "8Mi"
+              memory: "2Mi"
               cpu: "200m"
       volumes:
       - name: html
