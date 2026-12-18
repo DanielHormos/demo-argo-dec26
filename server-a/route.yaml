@@ -1,0 +1,11 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: daniel-server-a
+  labels:
+    app: daniel-server-a
+spec:
+  to:
+    kind: Service
+    name: daniel-server-a
+    weight: 100
