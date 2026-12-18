@@ -16,9 +16,23 @@ spec:
     spec:                                                                 
       containers:                                                         
         - name: nginx                                                       
-          image: quay.io/kurs/demoserver-b:latest                                                 
+          image: quay.io/nginx/nginx-unprivileged:latest                                                 
           ports:                                                            
-          - containerPort: 5000                                              
+          - containerPort: 8080   
+          readinessProbe:
+            httpGet:
+              path:
+              port: 8080
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: 
+              path: /
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          volumeMounts: 
+          - name: html
+            mountPath: /usr/share/nginx/html                                           
           resources:                                                        
             requests:                                                       
               memory: "64Mi"                                                
@@ -26,3 +40,7 @@ spec:
             limits:
               memory: "128Mi"
               cpu: "200m"
+      volumes:
+      - name: html
+        configMap:
+          name: daniel-nginx-html
